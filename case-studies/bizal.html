@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bizal — Agently Case Study</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<nav>
+  <a href="../landing.html" class="logo">agent<span>ly</span></a>
+  <div style="display:flex;gap:1.5rem;align-items:center;">
+    <a href="index.html" class="nav-back">← All case studies</a>
+    <a href="../landing.html#contact" class="nav-cta">Get started</a>
+  </div>
+</nav>
+
+<section class="cs-hero">
+  <div class="cs-hero-inner">
+    <div class="cs-tag">Business Consulting · Professional Services</div>
+    <h1>8 hours<br><em>per proposal.</em><br>Then 45 minutes.</h1>
+    <p class="cs-hero-desc">Bizal was a boutique business process consulting firm doing serious work for serious clients. Their problem wasn't capability — it was that every client engagement started with a painful, time-consuming proposal process that was completely manual, and their follow-up discipline was inconsistent at best.</p>
+    <div class="cs-meta-row">
+      <div class="cs-meta">
+        <div class="cs-meta-label">Company</div>
+        <div class="cs-meta-val">Bizal</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Industry</div>
+        <div class="cs-meta-val">Business Consulting</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Stage</div>
+        <div class="cs-meta-val">Bootstrapped boutique</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Team</div>
+        <div class="cs-meta-val">3 consultants</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Tool cost/mo</div>
+        <div class="cs-meta-val">~$135</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cs-body">
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// The problem</div>
+    <h2 class="cs-h2">Winning new business was costing them almost as much time as delivering it.</h2>
+    <p class="cs-prose">Lena, Bizal's founder and lead consultant, was meticulous. Every proposal was well-researched, clearly scoped, and branded properly. It was also taking between five and eight hours to produce. For a team of three, with a healthy client load, that meant every proposal was eating a full day of productive work — work that often wasn't billable.</p>
+    <p class="cs-prose" style="margin-top:1rem;">Client onboarding was the next bottleneck. Once a contract was signed, the process of getting a new client fully set up — sending the welcome pack, collecting intake information, scheduling the kickoff, distributing internally — took three days of back-and-forth and fell entirely on Lena. She'd been saying for two years that she needed to systematise it. She just hadn't had the space to do it.</p>
+    <p class="cs-prose" style="margin-top:1rem;"><strong>Stale leads were the invisible revenue problem.</strong> Bizal had a healthy pipeline, but their follow-up discipline broke down after about 30 days. Leads that had shown genuine interest — had been on a discovery call, asked about timelines — were going cold simply because no one had the bandwidth to stay in consistent contact. Lena estimated there were 15–20 potentially closeable leads in their CRM that nobody had touched in over 60 days.</p>
+
+    <div class="cs-quote">
+      <p>"Every proposal I wrote took a day. And I'd be writing it from scratch, pulling from old ones, rewriting scope sections, reformatting. It wasn't that I couldn't do it faster — it's that I kept doing it the same slow way because I never had time to build the better system."</p>
+      <cite>Lena Dubois, Founder — Bizal</cite>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// The system we built</div>
+    <h2 class="cs-h2">Three agents targeting three separate revenue leaks.</h2>
+
+    <div class="stack-grid">
+      <div class="stack-item">
+        <div class="stack-role">Knowledge Base / Workspace</div>
+        <div class="stack-tool">Notion (proposals, templates, client notes)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Contract Trigger</div>
+        <div class="stack-tool">DocuSign webhooks</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Automation Engine</div>
+        <div class="stack-tool">n8n</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">AI Generation</div>
+        <div class="stack-tool">OpenAI GPT-4o (fine-tuned on Bizal's past proposals)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">CRM + Pipeline</div>
+        <div class="stack-tool">HubSpot</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Scheduling</div>
+        <div class="stack-tool">Calendly</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Client Intake</div>
+        <div class="stack-tool">Typeform</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Alerts</div>
+        <div class="stack-tool">Slack</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 01 — Proposal Generator</div>
+    <h2 class="cs-h2">Discovery call ends. Proposal draft is waiting.</h2>
+    <p class="cs-prose">The proposal agent is triggered immediately after a discovery call ends — identified either by the Calendly meeting ending or by Lena manually triggering it from a Slack command. The agent reads the discovery call notes (which Lena captures in a structured Notion template during the call) and generates a full proposal draft in Bizal's voice, format, and structure.</p>
+    <p class="cs-prose" style="margin-top:1rem;">To train the model on Bizal's style, we uploaded 14 of Lena's past proposals — won and lost. The agent learned not just the format and language but the way Bizal positions scope, the way they frame deliverables, and the pricing logic Lena typically applies. The output lands in Notion, fully formatted, ready for Lena's review.</p>
+
+    <div class="pipeline">
+<span class="acid">PROPOSAL GENERATION FLOW</span>
+<span class="white">────────────────────────────────────────────</span>
+
+Lena fills discovery call notes (Notion template)
+  ├─ Client name + industry
+  ├─ Problem statement (in their words)
+  ├─ Desired outcomes
+  ├─ Timeline constraints
+  ├─ Budget signals (if shared)
+  └─ Any specific asks or constraints
+
+                     │
+                     ▼
+<span class="acid">Agent triggered (Slack command or auto from Calendly)</span>
+                     │
+                     ▼
+          Reads notes + context
+          Searches past proposals for similar scope
+          Generates:
+            ├─ <span class="white">Executive summary (their words back at them)</span>
+            ├─ <span class="white">Problem framing section</span>
+            ├─ <span class="white">Proposed approach + methodology</span>
+            ├─ <span class="white">Deliverables breakdown</span>
+            ├─ <span class="white">Timeline (phased)</span>
+            └─ <span class="white">Investment section (pricing)</span>
+                     │
+                     ▼
+          Notion page created → Lena reviews
+          Average review + edit time: <span class="acid">35–45 minutes</span>
+          Total proposal time (was 5–8 hrs): <span class="acid">under 1 hour</span>
+    </div>
+
+    <p class="cs-prose" style="margin-top:1.5rem;">Lena's job is now editing and approving, not building from scratch. She still puts her judgment into every proposal — she adjusts the framing, tightens the language, changes pricing when needed. But she's starting from 80% done instead of 0%.</p>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 02 — Client Onboarding Automation</div>
+    <h2 class="cs-h2">Contract signed. Everything else happens automatically.</h2>
+    <p class="cs-prose">When DocuSign fires a "contract completed" webhook, the onboarding agent takes over. Within minutes, the new client receives a branded welcome email with their dedicated Notion client workspace, a Typeform intake questionnaire, and a Calendly link to schedule their kickoff call. All pre-personalised with their name, project name, and the specific service package they've signed for.</p>
+    <p class="cs-prose" style="margin-top:1rem;">As intake responses come in, the agent populates Bizal's internal client brief template in Notion, creates a project folder, adds the client to HubSpot with the correct deal stage, and posts a Slack notification to the team with key onboarding details. The kickoff is auto-confirmed to everyone's calendars once the client books.</p>
+    <p class="cs-prose" style="margin-top:1rem;"><strong>What used to take 3 days of back-and-forth now completes — entirely automatically — in under 4 hours from contract signature.</strong> Lena's first interaction with the new client is the kickoff call itself, fully prepared with all intake info already compiled.</p>
+
+    <div class="cs-quote">
+      <p>"A client signed on a Thursday evening. By Friday morning they'd gotten their welcome pack, filled in the intake form, booked the kickoff, and their workspace was set up. I didn't touch anything. That used to be my whole Friday."</p>
+      <cite>Lena Dubois, Founder — Bizal</cite>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 03 — Stale Lead Re-Engagement</div>
+    <h2 class="cs-h2">Old leads don't die. They just need the right nudge.</h2>
+    <p class="cs-prose">The re-engagement agent monitors HubSpot daily for leads that meet specific criteria: had a discovery call, are in the "proposal sent" or "considering" stage, and haven't had any contact in 21 or more days. When it finds one, it generates a personalised follow-up email draft in Lena's voice, referencing something specific about the prospect's situation, and posts it to Slack for one-click approval.</p>
+    <p class="cs-prose" style="margin-top:1rem;">The agent also uses Perplexity to check for any new developments at the prospect's company — new hires, funding rounds, new job postings, press coverage — that could provide a natural re-engagement hook. <strong>"Saw that you've been hiring for a new Ops Director — how's the search going?"</strong> is a real email Lena sent and got a reply to within an hour.</p>
+
+    <div class="email-box">
+      <div class="email-header">
+        <div class="email-field"><span>To</span> Marcus Webb · COO · Stratafield Group</div>
+        <div class="email-field"><span>Last contact</span> 47 days ago (post-discovery call)</div>
+        <div class="email-field"><span>Signal found</span> Stratafield posted Head of Operations role 3 weeks ago</div>
+      </div>
+      <div class="email-body">
+        Hi Marcus,<br><br>
+        Saw that Stratafield's looking for a Head of Operations — sounds like you're scaling the team, which probably means some of the process gaps we talked about in February are getting louder.<br><br>
+        We've just wrapped a process audit for a similar-sized firm in your sector. Happy to share what we found if it's useful context for what you're building.<br><br>
+        Still the right time to pick this up, or has the focus shifted?<br><br>
+        Lena
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Results — 10 weeks</div>
+    <h2 class="cs-h2">What moved in ten weeks.</h2>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-num">45min</div>
+        <div class="result-label">Average proposal time (was 5–8 hours)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">Same day</div>
+        <div class="result-label">Client onboarding completion (was 3 days)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">4</div>
+        <div class="result-label">Closed deals from leads 60+ days cold</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">$47K</div>
+        <div class="result-label">New contracts in 10 weeks from re-engaged leads</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">3 days</div>
+        <div class="result-label">Time Lena reclaimed weekly from proposal + onboarding</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">~$135</div>
+        <div class="result-label">Monthly tool cost across all 3 agents</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// What we got wrong</div>
+    <h2 class="cs-h2">Two things we had to fix.</h2>
+
+    <div class="mistake-block">
+      <div class="mistake-title">The proposal agent couldn't handle unusual engagement models.</div>
+      <div class="mistake-body">In the first three weeks, two of Bizal's proposals were for retainer-based engagements rather than project-based work. The agent's training data was almost entirely project-based, so the retainer proposals came out structured incorrectly — with deliverables listed where ongoing support should have been. We added a "engagement type" field to the discovery call notes template, and the agent now routes to a different proposal structure based on the type flagged. Retainer proposals are now handled correctly.</div>
+    </div>
+
+    <div class="mistake-block" style="margin-top:1rem;">
+      <div class="mistake-title">Re-engagement emails were occasionally too salesy for Lena's voice.</div>
+      <div class="mistake-body">The first drafts of re-engagement emails came out with a slightly more aggressive CTA than Lena's natural style. She rewrites them softer — questions instead of pitches, curiosity instead of urgency. We spent a session feeding 20 of Lena's actual follow-up emails into the prompt as style references, and the drafts improved significantly. The lesson: for voice-sensitive outputs, you need real examples from the person, not just a description of their style.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="cs-cta">
+  <h3>Proposals eating<br><span>your billable hours?</span></h3>
+  <p>Tell us the task and we'll scope the agent free.</p>
+  <a href="../landing.html#contact" class="btn-primary">Book a free scope call →</a>
+</div>
+
+<footer>
+  <a href="../landing.html" class="logo">agent<span>ly</span></a>
+  <p><a href="index.html" style="color:var(--muted);text-decoration:none;">← Back to all case studies</a></p>
+  <p>hello@agently.ai</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+

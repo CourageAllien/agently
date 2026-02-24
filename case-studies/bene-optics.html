@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bene Optics — Agently Case Study</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<nav>
+  <a href="../landing.html" class="logo">agent<span>ly</span></a>
+  <div style="display:flex;gap:1.5rem;align-items:center;">
+    <a href="index.html" class="nav-back">← All case studies</a>
+    <a href="../landing.html#contact" class="nav-cta">Get started</a>
+  </div>
+</nav>
+
+<section class="cs-hero">
+  <div class="cs-hero-inner">
+    <div class="cs-tag">Optical Retail · Healthcare Adjacent</div>
+    <h1>18% no-show rate.<br><em>Prescriptions lapsing.</em><br>Front desk overwhelmed.</h1>
+    <p class="cs-hero-desc">Bene Optics ran three well-established optical retail locations with a loyal patient base and strong community reputation. Their operational problems were quieter than most — not a crisis, but a steady leak. Prescriptions expiring without reminders. Insurance verification eating 20 minutes before every appointment. No-shows costing revenue daily.</p>
+    <div class="cs-meta-row">
+      <div class="cs-meta">
+        <div class="cs-meta-label">Company</div>
+        <div class="cs-meta-val">Bene Optics</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Industry</div>
+        <div class="cs-meta-val">Optical Retail</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Locations</div>
+        <div class="cs-meta-val">3</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Staff</div>
+        <div class="cs-meta-val">24</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Annual revenue</div>
+        <div class="cs-meta-val">$3.1M</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cs-body">
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// The problem</div>
+    <h2 class="cs-h2">Three quiet revenue leaks the team had learned to live with.</h2>
+    <p class="cs-prose">Maria Benedetti, Bene Optics' founder and managing optician, knew the numbers. Her no-show rate was 18% — industry average sits around 12%. That meant roughly 1 in 5 booked appointment slots generating nothing. The appointments were 45–60 minutes each. At their average revenue-per-visit, <strong>each no-show cost approximately $190.</strong> Across three locations running 30–40 appointments per day combined, the weekly revenue leak was meaningful.</p>
+    <p class="cs-prose" style="margin-top:1rem;">Insurance verification was the staff problem. Before almost every appointment, a front desk staff member needed to call or portal into the patient's insurance provider, verify their vision benefit status, check their remaining allowance, and confirm what was covered. On a good day, this took 15–20 minutes. On a bad day — busy portal, unresponsive hold lines — it could take 40 minutes and still be unresolved when the patient arrived.</p>
+    <p class="cs-prose" style="margin-top:1rem;">Prescription renewals were the invisible churn. Bene Optics served a loyal, older patient base — many had been coming for years. But there was no outbound reminder system when a prescription was approaching its one or two-year renewal window. Patients would simply go elsewhere when they remembered, or not go at all until something forced the issue. Maria estimated that 30–40% of her lapsed patients had simply been forgotten, not lost.</p>
+
+    <div class="cs-quote">
+      <p>"The insurance verification alone — I had two front desk staff doing nothing else on some mornings. That's two salary-hours, every day, on hold with an insurance company. Meanwhile the phone's ringing and patients are waiting. It was completely unsustainable."</p>
+      <cite>Maria Benedetti, Founder — Bene Optics</cite>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// The system we built</div>
+    <h2 class="cs-h2">Three agents targeting three separate revenue and efficiency problems.</h2>
+
+    <div class="stack-grid">
+      <div class="stack-item">
+        <div class="stack-role">Practice Management</div>
+        <div class="stack-tool">Jane App (scheduling + patient records)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Insurance Verification</div>
+        <div class="stack-tool">Availity API (insurance benefits)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Patient Messaging</div>
+        <div class="stack-tool">Twilio (SMS) + SendGrid (email)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Automation Engine</div>
+        <div class="stack-tool">n8n</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Patient CRM</div>
+        <div class="stack-tool">Zoho CRM (prescription + visit history)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">AI Layer</div>
+        <div class="stack-tool">OpenAI (message personalisation)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Waitlist Management</div>
+        <div class="stack-tool">Jane App + Twilio</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Reporting</div>
+        <div class="stack-tool">Slack digest (Maria + location managers)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 01 — Prescription Renewal Outreach</div>
+    <h2 class="cs-h2">Patients who would have gone quiet — brought back before they drifted.</h2>
+    <p class="cs-prose">The prescription renewal agent monitors Zoho CRM daily for patients whose prescriptions are approaching expiry — the 12-month or 24-month window depending on the prescription type. It runs a tiered outreach sequence starting 30 days before expiry and continuing until the patient books or the prescription lapses.</p>
+
+    <div class="pipeline">
+<span class="acid">PRESCRIPTION RENEWAL SEQUENCE</span>
+<span class="white">──────────────────────────────────────────────</span>
+
+Prescription expiry date checked daily
+
+<span class="white">30 days out:</span>
+  └─ SMS: "Hi [Name], just a reminder that your prescription
+          with Bene Optics expires next month. Book your renewal
+          check at bene-optics.com/book — takes about 30 mins."
+
+<span class="white">14 days out (if no booking made):</span>
+  └─ Email: More detailed, mentions specific optician if they
+            have a preferred one, includes benefit reminder if
+            their insurance year is ending soon.
+
+<span class="white">7 days out (if still no booking):</span>
+  └─ SMS: "Last reminder — your prescription expires in 7 days.
+          After this you'll need a new full exam to get updated
+          lenses. Book while your records are current."
+
+<span class="white">Day of expiry (if no booking):</span>
+  └─ No message. Flag in CRM for 90-day re-engagement campaign.
+
+Each message includes a direct booking link.
+Booking confirmed → sequence pauses for all channels.
+    </div>
+
+    <p class="cs-prose" style="margin-top:1.5rem;">The messages are written in a warm, informational tone — not salesy. Maria reviewed and approved all templates before the sequence went live. The booking link goes directly to the correct appointment type (renewal exam vs. new patient), pre-filled with the patient's details. <strong>Renewal return rate increased by 34% in the first 8 weeks.</strong></p>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 02 — Insurance Pre-Verification</div>
+    <h2 class="cs-h2">Every appointment's insurance status checked the night before. Automatically.</h2>
+    <p class="cs-prose">Each evening at 9pm, the insurance verification agent runs through the next day's full appointment schedule across all three locations. For each patient, it calls the Availity API with their insurance member ID, date of birth, and provider details to check their active benefit status, remaining vision allowance, co-pay amount, and covered services.</p>
+    <p class="cs-prose" style="margin-top:1rem;">The results are compiled into a pre-verification summary sheet that's ready on each location manager's desk (and in their Slack) by 7am. Each appointment is flagged either ✅ verified, ⚠️ partial (benefits found but something to clarify), or 🔴 unable to verify (needs manual follow-up before the patient arrives).</p>
+
+    <div class="email-box">
+      <div class="email-header">
+        <div class="email-field"><span>Report</span> 🔍 Tomorrow's Insurance Pre-Verification — Bene Optics Midtown</div>
+        <div class="email-field"><span>Appointments</span> 14 scheduled · 11 verified · 2 partial · 1 manual needed</div>
+      </div>
+      <div class="email-body">
+        <strong style="color:var(--acid);">✅ Verified (11 patients)</strong> — Benefits confirmed, co-pay amounts included in sheet. No action needed.<br><br>
+        <strong style="color:var(--acid);">⚠️ Partial (2 patients):</strong><br>
+        Robert Kamau (10:30am) — VSP benefits active but contact lens allowance unclear. Confirm at check-in.<br>
+        Yuki Tanaka (2:15pm) — MetLife confirmed but new plan year started Jan 1, benefits may have reset. Verify allowance amount on arrival.<br><br>
+        <strong style="color:var(--acid);">🔴 Manual needed (1 patient):</strong><br>
+        Linda Pierce (11:00am) — Availity returned inactive status for member ID on file. Call patient before 9am to confirm correct member ID or alternative coverage.
+      </div>
+    </div>
+
+    <p class="cs-prose" style="margin-top:1.5rem;">What used to take 2 hours of morning phone calls now takes the front desk 8 minutes — they only handle the ⚠️ and 🔴 cases. <strong>Insurance verification time dropped from 20+ minutes per patient to an average of 3 minutes</strong> of review per day per location.</p>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 03 — Appointment Reminder + Reschedule</div>
+    <h2 class="cs-h2">No-show rate cut by two-thirds. Cancellations filled from waitlist automatically.</h2>
+    <p class="cs-prose">The reminder agent sends a two-touch reminder sequence to every booked patient: a personalised SMS/email at 48 hours before their appointment and a brief confirmation nudge at 2 hours before. Both messages include a one-tap reschedule link if they can't make it.</p>
+    <p class="cs-prose" style="margin-top:1rem;">The key improvement was the reschedule flow. Previous reminder systems just sent the reminder — if a patient couldn't attend, they either didn't show or called to cancel during busy hours. The new flow gives patients a frictionless way to reschedule themselves at any time, and when they do, it immediately triggers the waitlist system: any patient on the waitlist for that location and appointment type gets an SMS offering the slot. <strong>Waitlist fill rate for cancelled appointments: 64%.</strong></p>
+    <p class="cs-prose" style="margin-top:1rem;">The 48-hour message was also deliberately framed as a confirmation question rather than a reminder — <strong>"Confirming your appointment at Bene Optics tomorrow at 2:30pm — does this still work for you?"</strong> rather than "Don't forget your appointment." The confirmation framing gets a reply. The reply creates commitment. Patients who confirm are significantly less likely to no-show than those who don't respond.</p>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Results — 8 weeks</div>
+    <h2 class="cs-h2">Eight weeks of data.</h2>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-num">6%</div>
+        <div class="result-label">No-show rate at week 8 (was 18%)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">+34%</div>
+        <div class="result-label">Prescription renewal return rate improvement</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">$28K</div>
+        <div class="result-label">Revenue recovered from no-show reduction in 8 weeks</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">3min</div>
+        <div class="result-label">Insurance verification time per patient (was 20+ min)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">15hrs/wk</div>
+        <div class="result-label">Front desk hours saved across all 3 locations</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">64%</div>
+        <div class="result-label">Cancelled appointment slots filled from waitlist</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// What we got wrong</div>
+    <h2 class="cs-h2">Two things we fixed along the way.</h2>
+
+    <div class="mistake-block">
+      <div class="mistake-title">The 7-day prescription reminder felt too pushy for some of Bene's older patients.</div>
+      <div class="mistake-body">Within the first two weeks, Maria flagged that two long-standing patients had called the front desk to say they found the text reminders "a bit much." Both were in their 70s. We added an opt-out link to every message and changed the 7-day reminder from SMS to email only for patients over 65 (identified from date of birth in Zoho). We also softened the language on the final reminder — removing the phrase "you'll need a new full exam" which some patients read as a threat rather than useful information. Opt-out rate dropped from 4.2% to 1.1% after the changes.</div>
+    </div>
+
+    <div class="mistake-block" style="margin-top:1rem;">
+      <div class="mistake-title">Availity API returned stale data for two major insurers for the first week.</div>
+      <div class="mistake-body">The integration worked correctly but we hadn't accounted for Availity's caching behaviour — their API sometimes returns a cached response for frequently-queried plans rather than a live lookup. Two insurers (VSP and EyeMed) were returning results from a cached response that was up to 6 hours old. For a verification that runs the night before, that's usually fine. But it caused two incorrect "fully verified" flags in the first week where benefit status had actually changed. We added a `real-time=true` parameter to API calls for those insurers specifically, which forces a live lookup at the cost of slightly longer response time. No further inaccuracies in subsequent weeks.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="cs-cta">
+  <h3>Revenue leaking<br><span>quietly every day?</span></h3>
+  <p>Tell us where and we'll build the agent to stop it. Free scope call.</p>
+  <a href="../landing.html#contact" class="btn-primary">Book a free scope call →</a>
+</div>
+
+<footer>
+  <a href="../landing.html" class="logo">agent<span>ly</span></a>
+  <p><a href="index.html" style="color:var(--muted);text-decoration:none;">← Back to all case studies</a></p>
+  <p>hello@agently.ai</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+

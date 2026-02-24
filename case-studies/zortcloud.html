@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zortcloud — Agently Case Study</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<nav>
+  <a href="../landing.html" class="logo">agent<span>ly</span></a>
+  <div style="display:flex;gap:1.5rem;align-items:center;">
+    <a href="index.html" class="nav-back">← All case studies</a>
+    <a href="../landing.html#contact" class="nav-cta">Get started</a>
+  </div>
+</nav>
+
+<section class="cs-hero">
+  <div class="cs-hero-inner">
+    <div class="cs-tag">B2B SaaS · Cloud Infrastructure</div>
+    <h1>340 trial users.<br><em>Converting at 4%.</em><br>Not for long.</h1>
+    <p class="cs-hero-desc">Zortcloud had real product-market fit signals — strong activation on first use, good NPS from paying customers, technically credible team. But 96% of their trial users were churning before converting, and the CTO was spending 3 hours a day answering support tickets instead of building product.</p>
+    <div class="cs-meta-row">
+      <div class="cs-meta">
+        <div class="cs-meta-label">Company</div>
+        <div class="cs-meta-val">Zortcloud</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Industry</div>
+        <div class="cs-meta-val">B2B SaaS</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Stage</div>
+        <div class="cs-meta-val">Post-seed · $2.1M raised</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Team</div>
+        <div class="cs-meta-val">11</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Tool cost/mo</div>
+        <div class="cs-meta-val">~$210</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cs-body">
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// The problem</div>
+    <h2 class="cs-h2">Great product. Terrible conversion. Founder-as-support-desk.</h2>
+    <p class="cs-prose">Zortcloud's cloud infrastructure management platform was technically strong. Their paying customers were genuinely happy — NPS of 52, low churn once converted. The problem was everything before "converted." Trial users were signing up, poking around for a day or two, and disappearing. The founders had a hunch about why: users weren't getting to the moment where the product clicked fast enough. But they had no systematic way to intervene.</p>
+    <p class="cs-prose" style="margin-top:1rem;">Support was the other drain. The Zortcloud team had built deep, detailed documentation. It didn't matter — the same questions kept coming in. <strong>"How do I reset my API key?" "Where do I find the billing portal?" "Can I connect X integration?"</strong> Basic questions the docs answered. The CTO, Dan, was answering them because nobody else would, and they were eating three hours out of every engineering day.</p>
+    <p class="cs-prose" style="margin-top:1rem;">There was also no churn early-warning system. When a trial user went cold — hadn't logged in, hadn't activated a key feature — nobody knew until the trial ended and they didn't convert. By then it was too late to reach out without looking desperate.</p>
+
+    <div class="cs-quote">
+      <p>"I was spending a third of my day on support. Things I'd answered a hundred times. Things that are in the docs. I'm a CTO — I shouldn't be doing first-line support. But also I can't just leave people hanging, they're potential customers."</p>
+      <cite>Dan Marchetti, CTO — Zortcloud</cite>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// The system we built</div>
+    <h2 class="cs-h2">Three agents running in parallel to fix the funnel.</h2>
+
+    <div class="stack-grid">
+      <div class="stack-item">
+        <div class="stack-role">Event Tracking</div>
+        <div class="stack-tool">Segment (product analytics)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">CRM + Email</div>
+        <div class="stack-tool">HubSpot</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">In-app + Support</div>
+        <div class="stack-tool">Intercom</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Automation Engine</div>
+        <div class="stack-tool">n8n (custom logic)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">AI Layer</div>
+        <div class="stack-tool">OpenAI GPT-4o</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Payment Signals</div>
+        <div class="stack-tool">Stripe webhooks</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Knowledge Base</div>
+        <div class="stack-tool">Intercom Articles (indexed)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Alerts</div>
+        <div class="stack-tool">Slack</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 01 — Trial Nurture</div>
+    <h2 class="cs-h2">The right message, triggered by what they actually did in the product.</h2>
+    <p class="cs-prose">Instead of a generic welcome email sequence, the trial nurture agent watches Segment events in real time and triggers contextual messages based on what each trial user does — or doesn't do — inside the product. The logic is built around Zortcloud's defined activation milestones: the moments in the product that predict conversion most strongly.</p>
+
+    <div class="pipeline">
+<span class="acid">TRIAL NURTURE — BEHAVIOUR-TRIGGERED LOGIC</span>
+<span class="white">──────────────────────────────────────────────────────</span>
+
+Day 0: Signup
+  └─ Instant welcome + "start here" link to top activation feature
+
+Day 1: Check events
+  ├─ Connected first integration? → <span class="white">Send "unlock the dashboard" email</span>
+  └─ No events in 18hrs? → <span class="acid">Send "stuck?" email with Loom walkthrough</span>
+
+Day 3: Check activation score
+  ├─ Score &gt; 60? → <span class="white">Send case study from similar company</span>
+  └─ Score &lt; 60? → <span class="acid">Trigger churn signal (→ Agent 02)</span>
+                    Send "what would make this work for you?" email
+
+Day 7: Check for pricing page visit
+  ├─ Visited pricing? → <span class="white">Send "here's what's included" breakdown</span>
+  └─ No pricing visit? → <span class="white">Send "here's what customers save" email</span>
+
+Day 12: Pre-expiry
+  └─ If not converted → personalised "before your trial ends" email
+                        from founder (not automated-looking)
+
+Day 14: Trial ends
+  └─ Not converted → move to 30-day cold re-engagement sequence
+    </div>
+
+    <p class="cs-prose" style="margin-top:1.5rem;">Every email in the sequence reads as if it was written by a human who knows where the user is in the product. The subject lines are lowercase, direct, and reference the specific feature or gap. <strong>"you haven't tried the cost allocation view yet"</strong> converts better than <strong>"Discover Zortcloud's powerful analytics."</strong></p>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 02 — Churn Signal Monitor</div>
+    <h2 class="cs-h2">Flag the users who are about to leave. Before they do.</h2>
+    <p class="cs-prose">The churn monitor runs every 6 hours and checks every active trial user against a set of risk criteria. When a user crosses a risk threshold, it generates an alert in Slack with the user's profile, what they've done in the product, what they haven't, and a suggested re-engagement message ready to copy-paste or send directly.</p>
+
+    <div class="email-box">
+      <div class="email-header">
+        <div class="email-field"><span>Alert</span> 🔴 Churn Risk — Trial Day 4</div>
+        <div class="email-field"><span>User</span> Priya Anand · Head of DevOps · Novalume (Series A, 85 staff)</div>
+        <div class="email-field"><span>Score</span> Risk: 78/100 · Last login: 61 hours ago · No integrations connected</div>
+      </div>
+      <div class="email-body">
+        <strong style="color:var(--acid);">Suggested re-engagement:</strong><br><br>
+        Subject: still figuring out the setup?<br><br>
+        Hey Priya — noticed you haven't connected an integration yet. That's usually where Zortcloud clicks for DevOps teams — once you've got AWS or GCP pulling in, the cost allocation view starts making sense immediately.<br><br>
+        Happy to jump on a 10-min call and walk you through the connection — took the Novalume team about 8 minutes and the dashboard populated immediately. Worth it?<br><br>
+        Dan
+      </div>
+    </div>
+
+    <p class="cs-prose" style="margin-top:1.5rem;">Dan reviews the alert, decides whether to send it or personalise it, and sends with one click. The message goes from his own email address — it doesn't look automated, because it isn't. <strong>8 of the first 23 flagged churn-risk trials converted after receiving a re-engagement message.</strong></p>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 03 — Support Triage</div>
+    <h2 class="cs-h2">Tier-1 support, automated. Tier-2, routed instantly.</h2>
+    <p class="cs-prose">The support agent sits inside Intercom. When a new ticket comes in, it reads the message, classifies it against a taxonomy of known question types, and decides: can this be resolved with existing documentation, or does it need a human?</p>
+    <p class="cs-prose" style="margin-top:1rem;"><strong>Tier-1 (auto-resolved):</strong> password resets, API key questions, billing portal navigation, integration setup FAQs, plan questions, account deletion requests. The agent pulls the exact relevant section from the knowledge base, rewrites it as a conversational response (not a paste of docs), and sends it. Resolution time: under 60 seconds.</p>
+    <p class="cs-prose" style="margin-top:1rem;"><strong>Tier-2 (routed to human):</strong> bug reports, complex configuration questions, enterprise inquiries, complaints, anything ambiguous. The agent doesn't attempt these — it summarises the ticket, attaches the user's account data and recent activity, tags the right team member, and surfaces it in Slack with priority scoring. Dan gets it with context. He doesn't have to go hunting.</p>
+
+    <div class="cs-quote">
+      <p>"The thing that shocked me wasn't just that it was handling the basic questions. It's that users were actually more satisfied with the auto-responses than some of the manual ones. Because it was faster and it got to the point."</p>
+      <cite>Dan Marchetti, CTO — Zortcloud</cite>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Results — 6 weeks</div>
+    <h2 class="cs-h2">Numbers after six weeks running.</h2>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-num">11.2%</div>
+        <div class="result-label">Trial-to-paid conversion rate (was 4% — 180% improvement)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">61%</div>
+        <div class="result-label">Support tickets auto-resolved without human input</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">20min</div>
+        <div class="result-label">Dan's daily support time (was 3+ hours)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">8/23</div>
+        <div class="result-label">Churn-risk trials converted after re-engagement (35%)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">&lt;60sec</div>
+        <div class="result-label">Average tier-1 support resolution time</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">~$210</div>
+        <div class="result-label">Monthly tool cost across all 3 agents</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// What we got wrong</div>
+    <h2 class="cs-h2">Two things that didn't work first.</h2>
+
+    <div class="mistake-block">
+      <div class="mistake-title">The nurture sequence was too long and killed deliverability.</div>
+      <div class="mistake-body">The first version sent 9 emails over a 14-day trial. Open rates tanked after email 4, and two trial users unsubscribed in the first week. We cut it to 6 emails total, added suppression logic (if they've opened the last email, wait 3 days before the next one), and made day 12 the last automated email with a human-looking day-14 follow-up from Dan. Open rates recovered to 44% average across the sequence.</div>
+    </div>
+
+    <div class="mistake-block" style="margin-top:1rem;">
+      <div class="mistake-title">Support triage was over-classifying Tier-1 and getting it wrong.</div>
+      <div class="mistake-body">In the first two weeks, the triage agent classified complex config questions as Tier-1 and attempted auto-resolutions that were partially correct but missed context. Users sent follow-ups saying the answer didn't fully help. We added a confidence threshold — the agent only auto-responds if it scores above 85% confidence in its classification. Anything below goes straight to Tier-2. Auto-resolution rate dropped from 71% to 61%, but user satisfaction with auto-responses jumped significantly.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="cs-cta">
+  <h3>Trials leaking revenue?<br><span>We can fix that.</span></h3>
+  <p>Tell us your conversion problem and we'll scope the agent for free.</p>
+  <a href="../landing.html#contact" class="btn-primary">Book a free scope call →</a>
+</div>
+
+<footer>
+  <a href="../landing.html" class="logo">agent<span>ly</span></a>
+  <p><a href="index.html" style="color:var(--muted);text-decoration:none;">← Back to all case studies</a></p>
+  <p>hello@agently.ai</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+

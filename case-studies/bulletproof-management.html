@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bulletproof Management — Agently Case Study</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<nav>
+  <a href="../landing.html" class="logo">agent<span>ly</span></a>
+  <div style="display:flex;gap:1.5rem;align-items:center;">
+    <a href="index.html" class="nav-back">← All case studies</a>
+    <a href="../landing.html#contact" class="nav-cta">Get started</a>
+  </div>
+</nav>
+
+<section class="cs-hero">
+  <div class="cs-hero-inner">
+    <div class="cs-tag">Talent Management · Entertainment</div>
+    <h1>12 clients.<br><em>4 inboxes.</em><br>Zero system.</h1>
+    <p class="cs-hero-desc">Troy ran Bulletproof Management solo — a boutique talent management firm with 12 clients on roster ranging from musicians to content creators and brand ambassadors. Inquiries were coming in through email, Instagram DMs, WhatsApp, and a contact form. He'd missed two contract renewals in the past year. Every media request was a manual conversation.</p>
+    <div class="cs-meta-row">
+      <div class="cs-meta">
+        <div class="cs-meta-label">Company</div>
+        <div class="cs-meta-val">Bulletproof Management</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Industry</div>
+        <div class="cs-meta-val">Talent Management</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Stage</div>
+        <div class="cs-meta-val">Solo founder, 12-client roster</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Team</div>
+        <div class="cs-meta-val">1 (Troy)</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Tool cost/mo</div>
+        <div class="cs-meta-val">~$115</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cs-body">
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// The problem</div>
+    <h2 class="cs-h2">Running talent management from memory and muscle is a full-time job that doesn't scale.</h2>
+    <p class="cs-prose">Troy had built something real. Twelve clients, a growing reputation, and genuine relationships with bookers, brands, and media. The problem was that his entire operation lived in his head and his phone. There was no system — just Troy, moving fast, trying to catch everything.</p>
+    <p class="cs-prose" style="margin-top:1rem;">Booking inquiries were the worst. A brand might DM one of his clients on Instagram asking about a partnership, email Troy directly, and also fill in the contact form on the Bulletproof website — all for the same enquiry. Troy would discover it three different times, occasionally after responding once and missing the others. <strong>His average first response time was 2.8 days.</strong> In talent management, that's often too slow — brands move on.</p>
+    <p class="cs-prose" style="margin-top:1rem;">The contract renewal misses were the most expensive problem. Bulletproof operated on standard management agreements with renewal windows. Two renewals had lapsed in the previous year because the dates weren't front-of-mind. One client renegotiated during the lapse and reduced Troy's commission rate. The other switched managers entirely. Combined, those two misses cost approximately $84,000 in projected revenue over the following 18 months.</p>
+
+    <div class="cs-quote">
+      <p>"I knew the contract dates were in my spreadsheet somewhere. I just wasn't looking at the spreadsheet every day. You're managing relationships, you're on calls, you're dealing with whatever's urgent — the spreadsheet doesn't shout at you when something important is coming up."</p>
+      <cite>Troy Baptiste, Founder — Bulletproof Management</cite>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// The system we built</div>
+    <h2 class="cs-h2">Three agents to unify the chaos and protect the revenue.</h2>
+
+    <div class="stack-grid">
+      <div class="stack-item">
+        <div class="stack-role">Unified Inbox</div>
+        <div class="stack-tool">Zapier (multi-source aggregator)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Inquiry Routing</div>
+        <div class="stack-tool">n8n + OpenAI</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Contact & Scheduling</div>
+        <div class="stack-tool">Airtable + Calendly</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Contract Tracking</div>
+        <div class="stack-tool">Notion (contract database)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Media Request Handling</div>
+        <div class="stack-tool">Gmail + Typeform</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Client Availability</div>
+        <div class="stack-tool">Google Calendar API</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">AI Layer</div>
+        <div class="stack-tool">OpenAI GPT-4o</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Alerts</div>
+        <div class="stack-tool">Slack + SMS (Twilio)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 01 — Booking Inquiry Router</div>
+    <h2 class="cs-h2">Every channel. One inbox. Qualified and routed in minutes.</h2>
+    <p class="cs-prose">The booking router pulls from all four channels — Gmail, Instagram DM, WhatsApp Business, and the website contact form — into a single Airtable database. The moment an inquiry lands anywhere, it's captured, de-duplicated against recent entries (so a brand contacting on three channels doesn't create three separate leads), and run through the qualification logic.</p>
+
+    <div class="pipeline">
+<span class="acid">BOOKING INQUIRY QUALIFICATION LOGIC</span>
+<span class="white">──────────────────────────────────────────────────────</span>
+
+Inquiry captured from any channel
+                │
+                ▼
+    <span class="acid">De-duplication check</span> (same brand in last 7 days?)
+    If duplicate → merge into existing record
+                │
+                ▼
+         Qualification read:
+         ├─ Which client are they asking about?
+         ├─ Event type (performance / appearance / brand deal / press)
+         ├─ Budget signal mentioned?
+         ├─ Date(s) mentioned?
+         └─ Urgency indicators?
+                │
+         ┌──────┴──────────────────┐
+         ▼                         ▼
+   <span class="white">Clear + qualified</span>         <span class="white">Vague / missing info</span>
+   Budget + date given        No date or budget
+         │                         │
+         ▼                         ▼
+  Check client calendar     Send clarifying questions
+  Send rate card / hold      (automated, same-channel)
+  confirmation
+         │
+         ▼
+  Troy alerted in Slack:
+  <span class="acid">🔥 High-value booking inquiry</span>
+  Client / Brand / Type / Budget / Date
+    </div>
+
+    <p class="cs-prose" style="margin-top:1.5rem;">Troy no longer checks four platforms. He reads one Slack alert that tells him everything. For straightforward inquiries, a provisional hold confirmation goes out automatically while Troy reviews. <strong>Average first response time: 4 hours. Was 2.8 days.</strong></p>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 02 — Contract Deadline Monitor</div>
+    <h2 class="cs-h2">Every renewal date. Surfaced at exactly the right time.</h2>
+    <p class="cs-prose">All 12 client contracts — with their renewal windows, commission structures, exclusivity clauses, and key dates — live in a structured Notion database. The contract monitor checks this database daily and generates alerts based on a rolling alert schedule: 90 days out, 60 days out, 30 days out, and 14 days out.</p>
+    <p class="cs-prose" style="margin-top:1rem;">Each alert isn't just a calendar reminder — it's a contextual brief. At 90 days, the brief includes the client's current revenue contribution, contract terms, and whether Troy should consider renegotiating. At 30 days, it includes the brief and a draft renewal conversation starter. At 14 days, it escalates to both Slack and SMS.</p>
+
+    <div class="email-box">
+      <div class="email-header">
+        <div class="email-field"><span>Alert</span> 📋 Contract Renewal — 60 days</div>
+        <div class="email-field"><span>Client</span> Demi Ashworth · Brand Ambassador + Content Creator</div>
+        <div class="email-field"><span>Renewal</span> March 14, 2025 · Current terms: 15% management fee, 12-month term</div>
+      </div>
+      <div class="email-body">
+        <strong style="color:var(--acid);">Revenue context:</strong> Demi generated £38K in managed deals this year. At current commission that's £5,700. She's had 3 brand deals close and 2 more in pipeline.<br><br>
+        <strong style="color:var(--acid);">Recommended approach:</strong> Strong renewal candidate. Consider discussing expanded scope — she's been handling some of her own press outreach, there may be appetite to hand that over fully if you frame it as growth infrastructure.<br><br>
+        <strong style="color:var(--acid);">Suggested conversation opener:</strong><br>
+        "Hey Demi, just flagging that our agreement comes up for renewal in March. Really happy with how the year's gone — wanted to get ahead of it and talk about what next year looks like for you, whether there's anything we should do differently or add to the setup."
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 03 — Media Request Handler</div>
+    <h2 class="cs-h2">Press and interview requests handled without Troy touching them.</h2>
+    <p class="cs-prose">Media requests — podcast invitations, magazine features, brand collaborations asking for PR support, journalist interview requests — were arriving weekly and each one required the same basic response pattern: acknowledge the request, send a media kit or rate card, ask three qualification questions, and schedule a call if it progressed.</p>
+    <p class="cs-prose" style="margin-top:1rem;">The media request agent handles this entire flow. Incoming requests are classified by type (editorial, podcast, branded content, press feature), matched to the correct client, and the appropriate media kit is sent automatically. A Typeform qualification link is included for higher-value requests. The agent tracks the status of every request in Airtable and flags any that haven't been responded to within 48 hours.</p>
+    <p class="cs-prose" style="margin-top:1rem;"><strong>78% of media requests in the first 8 weeks were handled end-to-end without Troy's involvement.</strong> The 22% that escalated to him were the ones that required negotiation or judgment — exactly the ones that warranted his time.</p>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Results — 8 weeks</div>
+    <h2 class="cs-h2">Eight weeks of results.</h2>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-num">4hrs</div>
+        <div class="result-label">Avg first response to booking inquiries (was 2.8 days)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">0</div>
+        <div class="result-label">Contract renewal misses (was 2 in previous year)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">78%</div>
+        <div class="result-label">Media requests handled without Troy's involvement</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">$84K</div>
+        <div class="result-label">Estimated revenue protected from avoided renewal lapses</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">1</div>
+        <div class="result-label">Unified inbox instead of 4 separate platforms to check</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">~$115</div>
+        <div class="result-label">Monthly tool cost across all 3 agents</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// What we got wrong</div>
+    <h2 class="cs-h2">What we had to go back and fix.</h2>
+
+    <div class="mistake-block">
+      <div class="mistake-title">WhatsApp integration was unreliable for the first two weeks.</div>
+      <div class="mistake-body">WhatsApp Business API integration through Zapier had latency issues — messages were arriving in the aggregator 30–90 minutes late, and occasionally duplicating. We switched to a direct WhatsApp Business API connection via a dedicated provider (360dialog) which resolved the latency and eliminated duplicates. The lesson: test the edges of your integrations before telling clients it's reliable.</div>
+    </div>
+
+    <div class="mistake-block" style="margin-top:1rem;">
+      <div class="mistake-title">The media request classifier kept mis-categorising brand deal inquiries as editorial.</div>
+      <div class="mistake-body">Early on, several paid brand collaboration enquiries were categorised as editorial requests and sent the wrong response pack — including a media kit designed for press rather than a rate card for commercial work. Two brands followed up confused. We re-trained the classifier with 30 more labelled examples, focusing specifically on the language patterns that distinguish commercial intent from editorial intent. The mis-classification rate dropped from about 18% to under 3%.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="cs-cta">
+  <h3>Running everything<br><span>from memory?</span></h3>
+  <p>Tell us what needs to be systematised and we'll scope it for free.</p>
+  <a href="../landing.html#contact" class="btn-primary">Book a free scope call →</a>
+</div>
+
+<footer>
+  <a href="../landing.html" class="logo">agent<span>ly</span></a>
+  <p><a href="index.html" style="color:var(--muted);text-decoration:none;">← Back to all case studies</a></p>
+  <p>hello@agently.ai</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+

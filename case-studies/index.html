@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Studies — Agently</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.hub-hero {
+  padding: 9rem 2.5rem 5rem;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.hub-hero::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(200,241,53,0.05) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  pointer-events: none;
+}
+.hub-inner { max-width: 1000px; margin: 0 auto; position: relative; z-index: 2; }
+
+.hub-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--acid);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.5rem;
+}
+
+.hub-h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+.hub-h1 span { color: var(--acid); }
+
+.hub-desc {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 520px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* GRID */
+.cases-section { padding: 5rem 2.5rem; }
+.cases-inner { max-width: 1000px; margin: 0 auto; }
+
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 3rem;
+}
+
+.case-card {
+  background: var(--black);
+  padding: 2.5rem;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.case-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--acid);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.case-card:hover { background: var(--card); }
+.case-card:hover::before { transform: scaleX(1); }
+
+.case-industry {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--acid);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(200,241,53,0.2);
+  display: inline-block;
+  border-radius: 2px;
+}
+
+.case-name {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.8rem;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.case-tagline {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+  flex: 1;
+}
+
+.case-stats {
+  display: flex;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+
+.case-stat-num {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+  color: var(--acid);
+  line-height: 1;
+}
+
+.case-stat-label {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 0.2rem;
+  line-height: 1.3;
+}
+
+.case-link {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--acid);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.case-link::after {
+  content: '→';
+  transition: transform 0.2s;
+}
+
+.case-card:hover .case-link::after { transform: translateX(4px); }
+
+@media (max-width: 768px) {
+  .cases-grid { grid-template-columns: 1fr; }
+  .hub-hero { padding: 7rem 1.25rem 3rem; }
+  .cases-section { padding: 3rem 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../landing.html" class="logo">agent<span>ly</span></a>
+  <a href="../landing.html#contact" class="nav-cta">Get started</a>
+</nav>
+
+<section class="hub-hero">
+  <div class="hub-inner">
+    <div class="hub-label">// Case Studies</div>
+    <h1 class="hub-h1">Real agents.<br><span>Real results.</span></h1>
+    <p class="hub-desc">Six companies across completely different industries. One approach — listen to the task, build the agent, run it continuously. Here's what happened.</p>
+  </div>
+</section>
+
+<section class="cases-section">
+  <div class="cases-inner">
+    <div class="cases-grid">
+
+      <!-- KEVS KITCHEN -->
+      <a href="kevs-kitchen.html" class="case-card reveal">
+        <div class="case-industry">Food &amp; Beverage</div>
+        <div class="case-name">Kev's Kitchen</div>
+        <div class="case-tagline">A 4-location restaurant group drowning in unanswered reviews, missed catering inquiries, and 2-hour Monday report marathons.</div>
+        <div class="case-stats">
+          <div>
+            <div class="case-stat-num">100%</div>
+            <div class="case-stat-label">Review response rate</div>
+          </div>
+          <div>
+            <div class="case-stat-num">14</div>
+            <div class="case-stat-label">New catering bookings</div>
+          </div>
+          <div>
+            <div class="case-stat-num">8hrs</div>
+            <div class="case-stat-label">Saved weekly</div>
+          </div>
+        </div>
+        <div class="case-link">Read case study</div>
+      </a>
+
+      <!-- ZORTCLOUD -->
+      <a href="zortcloud.html" class="case-card reveal">
+        <div class="case-industry">B2B SaaS</div>
+        <div class="case-name">Zortcloud</div>
+        <div class="case-tagline">A cloud infrastructure SaaS converting 4% of trials, with a CTO spending 3 hours a day answering the same support questions.</div>
+        <div class="case-stats">
+          <div>
+            <div class="case-stat-num">11.2%</div>
+            <div class="case-stat-label">Trial conversion (was 4%)</div>
+          </div>
+          <div>
+            <div class="case-stat-num">61%</div>
+            <div class="case-stat-label">Support auto-resolved</div>
+          </div>
+          <div>
+            <div class="case-stat-num">20min</div>
+            <div class="case-stat-label">Founder support daily</div>
+          </div>
+        </div>
+        <div class="case-link">Read case study</div>
+      </a>
+
+      <!-- BIZAL -->
+      <a href="bizal.html" class="case-card reveal">
+        <div class="case-industry">Business Consulting</div>
+        <div class="case-name">Bizal</div>
+        <div class="case-tagline">A 3-person consulting firm spending 6–8 hours on every proposal, losing stale leads, and onboarding clients over 3 painful manual days.</div>
+        <div class="case-stats">
+          <div>
+            <div class="case-stat-num">45min</div>
+            <div class="case-stat-label">Proposal time (was 8hrs)</div>
+          </div>
+          <div>
+            <div class="case-stat-num">$47K</div>
+            <div class="case-stat-label">New contracts, 10 weeks</div>
+          </div>
+          <div>
+            <div class="case-stat-num">4</div>
+            <div class="case-stat-label">Stale leads recovered</div>
+          </div>
+        </div>
+        <div class="case-link">Read case study</div>
+      </a>
+
+      <!-- BULLETPROOF -->
+      <a href="bulletproof-management.html" class="case-card reveal">
+        <div class="case-industry">Talent Management</div>
+        <div class="case-name">Bulletproof Management</div>
+        <div class="case-tagline">A solo talent manager with 12 clients on roster, handling booking inquiries from 4 different platforms and missing contract renewals.</div>
+        <div class="case-stats">
+          <div>
+            <div class="case-stat-num">4hrs</div>
+            <div class="case-stat-label">Inquiry response (was 2.8 days)</div>
+          </div>
+          <div>
+            <div class="case-stat-num">$84K</div>
+            <div class="case-stat-label">Revenue protected</div>
+          </div>
+          <div>
+            <div class="case-stat-num">78%</div>
+            <div class="case-stat-label">Media requests handled auto</div>
+          </div>
+        </div>
+        <div class="case-link">Read case study</div>
+      </a>
+
+      <!-- GDND -->
+      <a href="gdnd-architects.html" class="case-card reveal">
+        <div class="case-industry">Architecture</div>
+        <div class="case-name">GD&amp;D Architects</div>
+        <div class="case-tagline">An 18-person architecture firm spending 2 weeks per RFP, managing a bid pipeline in a spreadsheet nobody trusted, and writing client updates manually.</div>
+        <div class="case-stats">
+          <div>
+            <div class="case-stat-num">4 days</div>
+            <div class="case-stat-label">RFP turnaround (was 2 weeks)</div>
+          </div>
+          <div>
+            <div class="case-stat-num">11</div>
+            <div class="case-stat-label">Bids in 10 weeks (was 4)</div>
+          </div>
+          <div>
+            <div class="case-stat-num">31%</div>
+            <div class="case-stat-label">Win rate maintained</div>
+          </div>
+        </div>
+        <div class="case-link">Read case study</div>
+      </a>
+
+      <!-- BENE OPTICS -->
+      <a href="bene-optics.html" class="case-card reveal">
+        <div class="case-industry">Optical Retail</div>
+        <div class="case-name">Bene Optics</div>
+        <div class="case-tagline">A 3-location optical retailer with an 18% no-show rate, manual insurance verification eating 20+ minutes per patient, and prescriptions expiring quietly.</div>
+        <div class="case-stats">
+          <div>
+            <div class="case-stat-num">6%</div>
+            <div class="case-stat-label">No-show rate (was 18%)</div>
+          </div>
+          <div>
+            <div class="case-stat-num">$28K</div>
+            <div class="case-stat-label">Revenue recovered, 8 weeks</div>
+          </div>
+          <div>
+            <div class="case-stat-num">+34%</div>
+            <div class="case-stat-label">Prescription renewal returns</div>
+          </div>
+        </div>
+        <div class="case-link">Read case study</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<div class="cs-cta">
+  <h3>Your business is next.<br><span>Tell us the task.</span></h3>
+  <p>We scope your first agent for free. Most are live within a week.</p>
+  <a href="../landing.html#contact" class="btn-primary">Book a free scope call →</a>
+</div>
+
+<footer>
+  <a href="../landing.html" class="logo">agent<span>ly</span></a>
+  <p>© 2025 Agently · Custom AI Agents</p>
+  <p>hello@agently.ai</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+

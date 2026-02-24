@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agently — AI Agents Built For Your Business</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #080808;
+    --off-black: #0f0f0f;
+    --card: #141414;
+    --border: #222;
+    --acid: #c8f135;
+    --acid-dim: #a8d020;
+    --white: #f4f4f0;
+    --muted: #888;
+    --mono: 'DM Mono', monospace;
+    --display: 'Syne', sans-serif;
+    --body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(12px);
+  }
+
+  .logo {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--acid); }
+
+  nav a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--white); }
+
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+
+  .nav-cta {
+    background: var(--acid);
+    color: var(--black) !important;
+    padding: 0.5rem 1.25rem;
+    font-weight: 500;
+    border-radius: 2px;
+  }
+
+  .nav-cta:hover { background: var(--acid-dim) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,241,53,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,241,53,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+  }
+
+  .hero-blob {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,241,53,0.07) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--acid);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(200,241,53,0.3);
+    padding: 0.35rem 0.85rem;
+    border-radius: 2px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--acid);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.4s forwards;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--acid);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 560px;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.6s forwards;
+  }
+
+  .hero-sub strong { color: var(--white); font-weight: 400; }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--acid);
+    color: var(--black);
+    padding: 0.9rem 2rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border-radius: 2px;
+    letter-spacing: -0.01em;
+    transition: all 0.2s;
+    border: 2px solid var(--acid);
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--acid);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    color: var(--muted);
+    padding: 0.9rem 2rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-decoration: none;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--white); border-color: #444; }
+
+  .hero-stat-row {
+    display: flex;
+    gap: 3rem;
+    margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.6s 1s forwards;
+  }
+
+  .hero-stat { display: flex; flex-direction: column; gap: 0.25rem; }
+
+  .hero-stat-num {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--white);
+    letter-spacing: -0.03em;
+  }
+
+  .hero-stat-num span { color: var(--acid); }
+
+  .hero-stat-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+    overflow: hidden;
+    background: var(--off-black);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 25s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .marquee-item::after {
+    content: '//';
+    color: var(--acid);
+    opacity: 0.5;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS */
+  section { padding: 7rem 2.5rem; }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--acid);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  h2 span { color: var(--acid); }
+
+  .section-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* HOW IT WORKS */
+  .how { background: var(--off-black); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    border: 1px solid var(--border);
+  }
+
+  .step {
+    padding: 2.5rem;
+    border-right: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .step:last-child { border-right: none; }
+
+  .step::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--acid);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .step:hover::before { transform: scaleX(1); }
+  .step:hover { background: rgba(200,241,53,0.03); }
+
+  .step-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--acid);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    opacity: 0.7;
+  }
+
+  .step h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+    color: var(--white);
+  }
+
+  .step p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* WHAT WE BUILD */
+  .use-cases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 4rem;
+    border: 1px solid var(--border);
+  }
+
+  .use-case {
+    background: var(--black);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .use-case:hover { background: var(--card); }
+
+  .use-case-icon {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--acid);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid rgba(200,241,53,0.25);
+    display: inline-block;
+    border-radius: 2px;
+  }
+
+  .use-case h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+  }
+
+  .use-case p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* PRICING */
+  .pricing { background: var(--off-black); }
+
+  .pricing-card {
+    max-width: 680px;
+    margin: 4rem auto 0;
+    border: 1px solid var(--border);
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--acid);
+  }
+
+  .pricing-header {
+    padding: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .pricing-title {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--acid);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+
+  .price {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 3.5rem;
+    letter-spacing: -0.04em;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .price sub {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--muted);
+    vertical-align: middle;
+    margin-right: 0.2rem;
+  }
+
+  .price sup {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--muted);
+    vertical-align: top;
+    margin-top: 0.5rem;
+    display: inline-block;
+  }
+
+  .pricing-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+    font-weight: 300;
+  }
+
+  .pricing-badge {
+    background: rgba(200,241,53,0.1);
+    border: 1px solid rgba(200,241,53,0.3);
+    color: var(--acid);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.4rem 0.8rem;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .pricing-features {
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .feature-item::before {
+    content: '→';
+    color: var(--acid);
+    font-family: var(--mono);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .pricing-footer {
+    padding: 2rem 2.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .pricing-footer p {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .pricing-footer p strong {
+    color: var(--acid);
+    font-weight: 400;
+  }
+
+  /* WHY */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .why-item {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: border-color 0.3s;
+  }
+
+  .why-item:hover { border-color: rgba(200,241,53,0.3); }
+
+  .why-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+  }
+
+  .why-item h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+  }
+
+  .why-item p {
+    font-size: 0.87rem;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 8rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse, rgba(200,241,53,0.06) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-section p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-section .btn-primary {
+    font-size: 1rem;
+    padding: 1rem 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-note {
+    margin-top: 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--off-black);
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1rem; }
+    section { padding: 5rem 1.25rem; }
+    .hero { padding: 7rem 1.25rem 3rem; }
+    h1 { font-size: 3rem; }
+    .steps { grid-template-columns: 1fr; }
+    .step { border-right: none; border-bottom: 1px solid var(--border); }
+    .use-cases-grid { grid-template-columns: 1fr; }
+    .pricing-features { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .hero-stat-row { gap: 1.5rem; flex-wrap: wrap; }
+    .pricing-header { flex-direction: column; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="landing.html" class="logo">agent<span>ly</span></a>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="case-studies/index.html">Case studies</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact" class="nav-cta">Get started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-blob"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Agentic AI · Custom-built · Always on</div>
+    <h1>You explain<br>the task.<br><em>We build the agent.</em></h1>
+    <p class="hero-sub">
+      Tell us what your business needs to get done — repetitive, time-consuming, or just tedious. 
+      We build a <strong>custom AI agent</strong> that does it for you, around the clock, without adding headcount.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start building →</a>
+      <a href="#how" class="btn-ghost">See how it works</a>
+    </div>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <div class="hero-stat-num">$249<span>/mo</span></div>
+        <div class="hero-stat-label">Per agent, built & maintained</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">24<span>/7</span></div>
+        <div class="hero-stat-label">Agents run while you sleep</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">0</div>
+        <div class="hero-stat-label">New hires needed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Lead Generation</span>
+    <span class="marquee-item">Customer Support</span>
+    <span class="marquee-item">Content Repurposing</span>
+    <span class="marquee-item">Sales Outreach</span>
+    <span class="marquee-item">Data Enrichment</span>
+    <span class="marquee-item">Email Automation</span>
+    <span class="marquee-item">Research & Briefing</span>
+    <span class="marquee-item">Report Generation</span>
+    <span class="marquee-item">Workflow Automation</span>
+    <span class="marquee-item">Scheduling & Ops</span>
+    <span class="marquee-item">Lead Generation</span>
+    <span class="marquee-item">Customer Support</span>
+    <span class="marquee-item">Content Repurposing</span>
+    <span class="marquee-item">Sales Outreach</span>
+    <span class="marquee-item">Data Enrichment</span>
+    <span class="marquee-item">Email Automation</span>
+    <span class="marquee-item">Research & Briefing</span>
+    <span class="marquee-item">Report Generation</span>
+    <span class="marquee-item">Workflow Automation</span>
+    <span class="marquee-item">Scheduling & Ops</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">// Process</div>
+      <h2>Simple as <span>telling us</span><br>what you need</h2>
+      <p class="section-desc">No tech knowledge needed. You describe the task, we handle the build, the testing, and the ongoing maintenance.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">01 / BRIEF</div>
+        <h3>Describe the task</h3>
+        <p>Tell us what you need done — manually, repetitively, or at scale. Sales follow-ups. Report generation. Customer responses. Anything. We listen and ask the right questions.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02 / BUILD</div>
+        <h3>We architect the agent</h3>
+        <p>We design a custom workflow, connect your existing tools, and build an AI agent trained on your specific task. No templates. No one-size-fits-all. Purpose-built for you.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03 / RUN</div>
+        <h3>It works. You don't</h3>
+        <p>Your agent runs continuously — executing tasks, adapting to edge cases, and improving over time. We monitor, maintain, and update it as your needs evolve. Every month.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE BUILD -->
+<section id="use-cases">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">// What we build</div>
+      <h2>Agents for <span>every</span><br>kind of work</h2>
+      <p class="section-desc">If a human does it manually today and it happens more than twice, we can probably build an agent that does it better.</p>
+    </div>
+    <div class="use-cases-grid reveal">
+      <div class="use-case">
+        <div class="use-case-icon">Sales</div>
+        <h3>Lead Gen & Outreach</h3>
+        <p>Agents that find prospects, research them, write personalized outreach, send it, follow up, and book meetings — all while you focus on closing.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-icon">Support</div>
+        <h3>Customer Support</h3>
+        <p>Handle tier-1 queries, route complex tickets, draft responses, and update your CRM — without adding support headcount.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-icon">Content</div>
+        <h3>Content & Marketing</h3>
+        <p>Repurpose a single piece of content across every channel. Generate first drafts. Monitor competitors. Publish on schedule.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-icon">Ops</div>
+        <h3>Internal Operations</h3>
+        <p>Automate reporting, data entry, scheduling, file management, and cross-tool workflows that eat your team's time every single week.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-icon">Research</div>
+        <h3>Research & Intelligence</h3>
+        <p>Deep-dive research on prospects, competitors, industries, or topics — delivered as structured briefs, on demand or on a schedule.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-icon">Custom</div>
+        <h3>Anything Else</h3>
+        <p>If it's repetitive, cognitive, and currently done by a human — describe it to us. We've probably already built something like it, or we'll figure it out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section style="background: var(--off-black);">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">// Why us</div>
+      <h2>Not a tool.<br><span>A builder.</span></h2>
+      <p class="section-desc">Every company has different workflows. We don't sell you software and leave. We build your specific agent and keep it running.</p>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-item">
+        <div class="why-icon">⚙</div>
+        <h3>Custom-built every time</h3>
+        <p>No templates. No drag-and-drop builder. We design the workflow from scratch around your actual task, tools, and team.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">♻</div>
+        <h3>Maintained monthly</h3>
+        <p>Your $249/month isn't just access — it's an active maintenance relationship. APIs break, tools update, needs change. We handle all of it.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">⚡</div>
+        <h3>Fast to deploy</h3>
+        <p>Most agents are live within days of briefing. You don't wait months for a build to see if it actually works.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🔌</div>
+        <h3>Works with your stack</h3>
+        <p>We connect to what you already use — CRMs, email platforms, spreadsheets, Slack, Notion, and more. No ripping and replacing.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📈</div>
+        <h3>Scales with you</h3>
+        <p>Add more agents as demand grows. Each one handles a specific task. The more you add, the more of your business runs on autopilot.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🔒</div>
+        <h3>You own the workflow</h3>
+        <p>The agents we build are yours. If you ever need to take them in-house or modify them, you have full visibility into what was built.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-inner">
+    <div class="reveal" style="text-align: center;">
+      <div class="section-label">// Pricing</div>
+      <h2>One price.<br><span>Zero surprises.</span></h2>
+      <p class="section-desc" style="margin: 0 auto;">Straightforward pricing for custom agent builds. Every agent is scoped, built, and maintained under one flat monthly rate.</p>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="pricing-header">
+        <div>
+          <div class="pricing-title">// Per Agent · Monthly</div>
+          <div class="price"><sub>$</sub>249<sup>/mo</sup></div>
+          <div class="pricing-note">Per agent built and actively maintained. Complex builds or additional requests quoted separately.</div>
+        </div>
+        <div class="pricing-badge">Most founders start with 1–3 agents</div>
+      </div>
+      <div class="pricing-features">
+        <div class="feature-item">Custom workflow design</div>
+        <div class="feature-item">Tool & API integrations</div>
+        <div class="feature-item">Build + testing included</div>
+        <div class="feature-item">Monthly maintenance</div>
+        <div class="feature-item">Bug fixes & updates</div>
+        <div class="feature-item">Performance monitoring</div>
+        <div class="feature-item">Iteration as you scale</div>
+        <div class="feature-item">Direct communication</div>
+      </div>
+      <div class="pricing-footer">
+        <p>Need multiple agents or a complex system? <strong>Custom quote available.</strong></p>
+        <a href="#contact" class="btn-primary">Get started →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-label" style="color: var(--acid); font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; position: relative; z-index: 1;">// Ready when you are</div>
+  <h2>Tell us what needs<br><span>to get done.</span></h2>
+  <p>We'll scope your first agent and have it running in days — not months.</p>
+  <a href="mailto:hello@agently.ai" class="btn-primary">Book a free scope call →</a>
+  <div class="cta-note">No commitment. No tech knowledge needed. Just tell us the task.</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="landing.html" class="logo">agent<span>ly</span></a>
+  <p>© 2025 Agently · Custom AI Agents for Growing Businesses</p>
+  <p>hello@agently.ai</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
+

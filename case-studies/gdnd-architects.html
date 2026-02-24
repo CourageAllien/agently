@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GD&D Architects — Agently Case Study</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<nav>
+  <a href="../landing.html" class="logo">agent<span>ly</span></a>
+  <div style="display:flex;gap:1.5rem;align-items:center;">
+    <a href="index.html" class="nav-back">← All case studies</a>
+    <a href="../landing.html#contact" class="nav-cta">Get started</a>
+  </div>
+</nav>
+
+<section class="cs-hero">
+  <div class="cs-hero-inner">
+    <div class="cs-tag">Architecture &amp; Urban Design</div>
+    <h1>Two weeks<br><em>per RFP.</em><br>Now four days.</h1>
+    <p class="cs-hero-desc">GD&D Architects was an 18-person firm doing serious work — civic buildings, mixed-use developments, urban master plans. Their quality was undeniable. Their operations were not. Every Request for Proposal was a 2-week all-hands effort. Client status updates were written manually every Friday. And the bid pipeline tracker was a spreadsheet nobody trusted.</p>
+    <div class="cs-meta-row">
+      <div class="cs-meta">
+        <div class="cs-meta-label">Company</div>
+        <div class="cs-meta-val">GD&amp;D Architects</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Industry</div>
+        <div class="cs-meta-val">Architecture &amp; Urban Design</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Team</div>
+        <div class="cs-meta-val">18</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Annual revenue</div>
+        <div class="cs-meta-val">$4.2M</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Tool cost/mo</div>
+        <div class="cs-meta-val">~$190</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cs-body">
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// The problem</div>
+    <h2 class="cs-h2">A firm with $4M in revenue running on spreadsheets and Friday stress.</h2>
+    <p class="cs-prose">GD&D's principal, Danielle Okafor, had built a firm that won consistently — a 31% bid win rate against an industry average of 22%. The problem was that winning required a disproportionate amount of effort relative to the quality of what was being submitted. Every RFP became a firm-wide crisis: designers pulled off billable work, project managers writing narrative sections, Danielle reviewing and rewriting late into the evening. Two weeks of disruption for a proposal that might not win.</p>
+    <p class="cs-prose" style="margin-top:1rem;">Client communication was the quieter problem. GD&D ran between 6 and 12 active projects at any time. Every Friday, a project manager was responsible for writing a status update email to each client on their projects — current phase, completed milestones, upcoming decisions, any blockers. The work was straightforward but time-consuming: an hour per project, pulling from Procore, checking in with team leads, writing a professional update. <strong>Across the firm, this was costing 8–12 hours every Friday.</strong></p>
+    <p class="cs-prose" style="margin-top:1rem;">The bid pipeline tracker — a shared Google Sheet — had been out of date for six months. Deal stages were wrong, probability estimates were gut-feel, and the last four columns had contradictory information because three different people had edited them. When Danielle asked a question about the pipeline in a partner meeting, the answer was always "let me check and get back to you."</p>
+
+    <div class="cs-quote">
+      <p>"We were winning at a good rate but working incredibly hard for every win. I knew there was a better way but we were always too busy responding to the next RFP to step back and fix the system. The irony wasn't lost on me."</p>
+      <cite>Danielle Okafor, Principal — GD&amp;D Architects</cite>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// The system we built</div>
+    <h2 class="cs-h2">Three agents. The RFP, the client, and the pipeline.</h2>
+
+    <div class="stack-grid">
+      <div class="stack-item">
+        <div class="stack-role">Project Management</div>
+        <div class="stack-tool">Procore (all active projects)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">RFP Research</div>
+        <div class="stack-tool">Perplexity AI (deep research)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Document Generation</div>
+        <div class="stack-tool">OpenAI GPT-4o</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Knowledge Base</div>
+        <div class="stack-tool">Notion (past proposals, credentials, case studies)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Pipeline Tracking</div>
+        <div class="stack-tool">Airtable (replaced Google Sheet)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Automation Engine</div>
+        <div class="stack-tool">n8n</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Email</div>
+        <div class="stack-tool">Gmail API</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Reporting</div>
+        <div class="stack-tool">Slack digest</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 01 — RFP Research + Response Builder</div>
+    <h2 class="cs-h2">From RFP receipt to complete draft in 48 hours, not two weeks.</h2>
+    <p class="cs-prose">When a new RFP lands, Danielle or a project manager uploads the document and triggers the RFP agent. The agent reads the full RFP — project description, evaluation criteria, required sections, submission format, deadlines — and begins a two-stage process.</p>
+    <p class="cs-prose" style="margin-top:1rem;"><strong>Stage 1: Research.</strong> Using Perplexity, the agent researches the client organisation: their history, recent projects, stated priorities, decision-makers named in the RFP, any press coverage or public statements about the project, and comparable projects from peer firms. It also searches GD&D's Notion knowledge base for past projects with similar typology, scale, or client type — pulling relevant case studies and credentials.</p>
+    <p class="cs-prose" style="margin-top:1rem;"><strong>Stage 2: Draft generation.</strong> The agent generates each required section of the RFP response: project understanding, proposed approach, relevant experience, team qualifications, and project narrative. Every section references specific research from Stage 1. The firm's credentials are auto-populated from the knowledge base — the right projects, the right statistics, the right team bios for this particular submission's criteria.</p>
+    <p class="cs-prose" style="margin-top:1rem;">Danielle receives a complete draft in Notion with a summary of gaps — sections where the agent flagged missing information or where a human design decision is needed. <strong>The average gap list is 4–6 items. The rest of the proposal is complete.</strong> Her team reviews, fills the gaps, and refines the narrative. Total effort: 1–2 days, not 2 weeks.</p>
+
+    <div class="cs-quote">
+      <p>"The first draft it produced for the community centre RFP — I read it and thought, this is about 70% of the way to submission quality. I've never had a junior staff member produce that in 2 days. It did it overnight."</p>
+      <cite>Danielle Okafor, Principal — GD&amp;D Architects</cite>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 02 — Client Status Report Generator</div>
+    <h2 class="cs-h2">Friday updates, written automatically from actual project data.</h2>
+    <p class="cs-prose">Every Thursday at 10pm, the status report agent pulls the previous week's activity from Procore for every active project: tasks completed, milestones reached, open RFIs, upcoming submissions, budget tracking data, and any flagged issues. It generates a personalised client status update for each project in GD&D's established communication style.</p>
+    <p class="cs-prose" style="margin-top:1rem;">Each report is delivered to the relevant project manager's Slack at 7am Friday with a single "approve" button. The project manager reads the draft — usually 2–3 minutes — makes any edits needed, and approves. It sends automatically to the client from the project manager's email address.</p>
+
+    <div class="pipeline">
+<span class="acid">FRIDAY REPORT FLOW (per active project)</span>
+<span class="white">────────────────────────────────────────────────────</span>
+
+Thursday 10pm: Agent pulls Procore data
+  ├─ Tasks completed this week
+  ├─ Milestones hit or missed
+  ├─ Open RFIs awaiting response
+  ├─ Upcoming decisions needed from client
+  ├─ Budget % spent vs phase target
+  └─ Any flagged site issues or blockers
+
+                    │
+                    ▼
+         Agent drafts client update:
+         ├─ <span class="white">Progress summary (what happened this week)</span>
+         ├─ <span class="white">Milestones section (ticked off)</span>
+         ├─ <span class="white">Upcoming (what's coming in next 2 weeks)</span>
+         ├─ <span class="white">Actions needed from client (if any)</span>
+         └─ <span class="white">Any issues flagged proactively</span>
+
+                    │
+                    ▼
+         Friday 7am: Sent to PM Slack
+         PM reviews + approves (avg 3 min)
+         Sends to client from PM's email
+
+         Time saved: <span class="acid">~45 min per project</span>
+         Across 8 active projects: <span class="acid">~6 hours/Friday</span>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 03 — Bid Pipeline Monitor</div>
+    <h2 class="cs-h2">A pipeline you can actually trust. Updated in real time.</h2>
+    <p class="cs-prose">The Airtable bid pipeline replaced the Google Sheet entirely. Every active bid — in research, in preparation, submitted, shortlisted, won, or lost — lives here with structured fields: client, project type, estimated contract value, submission deadline, probability score, last action, and next action.</p>
+    <p class="cs-prose" style="margin-top:1rem;">The pipeline monitor runs daily. It checks for deadline proximity, flags bids with no activity in the last 5 days, updates probability scores based on stage progression, and sends a Monday morning digest to Danielle and her partners: active bids by stage, total pipeline value, what needs attention this week, and two or three recommended actions.</p>
+
+    <div class="email-box">
+      <div class="email-header">
+        <div class="email-field"><span>Report</span> 📊 Weekly Bid Pipeline Digest — Monday 7am</div>
+        <div class="email-field"><span>Active bids</span> 9 · Total pipeline value: $2.4M · Submissions due this week: 2</div>
+      </div>
+      <div class="email-body">
+        <strong style="color:var(--acid);">Needs attention this week:</strong><br><br>
+        🔴 Northgate Civic Hub RFP — submission due Friday. Draft at 60%. 4 gaps still open. Recommend: assign narrative sections today.<br><br>
+        🟡 Lakeview Mixed-Use — shortlist decision expected this week. No contact with client in 9 days. Consider a brief check-in email.<br><br>
+        🟢 Parkside Community Centre — submitted 3 weeks ago. Client panel meets Thursday. No action needed, monitor for outcome.<br><br>
+        <strong style="color:var(--acid);">Pipeline value by stage:</strong><br>
+        In preparation: $840K · Submitted: $1.1M · Shortlisted: $460K
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Results — 10 weeks</div>
+    <h2 class="cs-h2">What changed at GD&D.</h2>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-num">4 days</div>
+        <div class="result-label">Average RFP turnaround (was 2 weeks)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">11</div>
+        <div class="result-label">Bids submitted in 10 weeks (same period prior year: 4)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">31%</div>
+        <div class="result-label">Win rate maintained despite volume increase</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">6hrs</div>
+        <div class="result-label">Saved every Friday on client status updates</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">3hrs/wk</div>
+        <div class="result-label">Danielle's admin time (was 12+ hours)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">~$190</div>
+        <div class="result-label">Monthly tool cost across all 3 agents</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// What we got wrong</div>
+    <h2 class="cs-h2">The mistakes, honestly.</h2>
+
+    <div class="mistake-block">
+      <div class="mistake-title">The RFP agent over-relied on public research and under-used GD&D's own IP.</div>
+      <div class="mistake-body">The first few RFP drafts were technically complete but felt generic — like a well-researched proposal from any firm, not distinctly GD&D. The issue was the agent was weighting Perplexity's research heavily and pulling from the firm's knowledge base selectively. We rebuilt the knowledge base indexing so the agent prioritises GD&D's own past project descriptions, lessons learned, and design philosophy statements before reaching for public research. The subsequent drafts had a recognisable voice. The distinction matters in architecture — the panel can tell when a proposal sounds like it could have come from anywhere.</div>
+    </div>
+
+    <div class="mistake-block" style="margin-top:1rem;">
+      <div class="mistake-title">The Procore integration missed data from recently completed tasks for the first two weeks.</div>
+      <div class="mistake-body">Procore's API has a slight lag in reflecting task completion status when tasks are closed without a notes update. The first status reports were missing about 15% of the week's activity. We added a 6-hour delay to the data pull (running at 4pm Thursday instead of 10pm) to allow Procore's data to settle, and prompted the team to add brief completion notes when closing tasks. Both changes solved the missing data problem within one reporting cycle.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="cs-cta">
+  <h3>Every RFP<br><span>taking over your firm?</span></h3>
+  <p>Tell us the workflow and we'll scope the agent for free.</p>
+  <a href="../landing.html#contact" class="btn-primary">Book a free scope call →</a>
+</div>
+
+<footer>
+  <a href="../landing.html" class="logo">agent<span>ly</span></a>
+  <p><a href="index.html" style="color:var(--muted);text-decoration:none;">← Back to all case studies</a></p>
+  <p>hello@agently.ai</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+

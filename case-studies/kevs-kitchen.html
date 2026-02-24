@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kev's Kitchen — Agently Case Study</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<nav>
+  <a href="../landing.html" class="logo">agent<span>ly</span></a>
+  <div style="display:flex;gap:1.5rem;align-items:center;">
+    <a href="index.html" class="nav-back">← All case studies</a>
+    <a href="../landing.html#contact" class="nav-cta">Get started</a>
+  </div>
+</nav>
+
+<section class="cs-hero">
+  <div class="cs-hero-inner">
+    <div class="cs-tag">Food &amp; Beverage · Restaurant Group</div>
+    <h1>Kev's Kitchen ran<br><em>4 locations.</em><br>Not his reviews.</h1>
+    <p class="cs-hero-desc">Kevin had a real food business — four locations, 62 staff, strong regulars. What he didn't have was any system for handling the digital side. Reviews went unanswered. Catering leads disappeared into his inbox. Monday mornings started with two hours of copy-pasting from four different POS dashboards.</p>
+    <div class="cs-meta-row">
+      <div class="cs-meta">
+        <div class="cs-meta-label">Company</div>
+        <div class="cs-meta-val">Kev's Kitchen</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Industry</div>
+        <div class="cs-meta-val">Food &amp; Beverage</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Locations</div>
+        <div class="cs-meta-val">4</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Staff</div>
+        <div class="cs-meta-val">62</div>
+      </div>
+      <div class="cs-meta">
+        <div class="cs-meta-label">Tool cost/mo</div>
+        <div class="cs-meta-val">~$95</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cs-body">
+
+  <!-- THE PROBLEM -->
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// The problem</div>
+    <h2 class="cs-h2">Three separate fires, zero time to fight them.</h2>
+    <p class="cs-prose">Kevin ran a tight ship in person. Four locations, solid kitchen operations, good staff retention. But the moment a customer left the restaurant, he had almost no follow-through. Google and Yelp reviews — good and bad — were stacking up unanswered. On a bad week, Kevin might respond to one or two if he caught them while scrolling. <strong>His average response rate was sitting at around 22%.</strong></p>
+    <p class="cs-prose" style="margin-top:1rem;">Catering was a different kind of painful. Inquiries came in through three channels — the website contact form, Instagram DMs, and direct email — with no central tracking. Kevin estimated he was losing at least 40% of catering inquiries just from slow response times and dropped threads. For a business where a single corporate catering event could be worth $3,000–$8,000, that was significant.</p>
+    <p class="cs-prose" style="margin-top:1rem;">Then there was Monday morning. Getting a clear picture of the week's performance across all four locations meant logging into each POS system, pulling numbers, and building a summary in a spreadsheet. Kevin had been doing this for three years. It took between 90 minutes and two and a half hours every single week.</p>
+
+    <div class="cs-quote">
+      <p>"The reviews thing kept me up at night. Someone leaves a 2-star review about cold chips and I'm not responding for a week — that's how you lose the next twenty customers who read it. I knew it mattered. I just literally did not have the time to stay on top of it across four locations."</p>
+      <cite>Kevin Osei, Founder — Kev's Kitchen</cite>
+    </div>
+  </div>
+
+  <!-- SYSTEM -->
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// The system we built</div>
+    <h2 class="cs-h2">Three agents. Each one solving one problem completely.</h2>
+
+    <div class="stack-grid">
+      <div class="stack-item">
+        <div class="stack-role">Review Monitoring</div>
+        <div class="stack-tool">Google Business API + Yelp Fusion API</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Response Generation</div>
+        <div class="stack-tool">OpenAI GPT-4o (brand-trained)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Inquiry Capture</div>
+        <div class="stack-tool">Typeform + Gmail + Instagram API</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Inquiry Qualification</div>
+        <div class="stack-tool">n8n (custom routing logic)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Booking</div>
+        <div class="stack-tool">Calendly (consultation calls)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">POS Integration</div>
+        <div class="stack-tool">Toast POS API (all 4 locations)</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Automation Engine</div>
+        <div class="stack-tool">Make.com</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-role">Reporting + Alerts</div>
+        <div class="stack-tool">Slack + Email digest</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AGENT 1 -->
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 01 — Review Response</div>
+    <h2 class="cs-h2">Every review answered. In hours, not days.</h2>
+    <p class="cs-prose">The review agent monitors all four Google Business profiles and both Yelp listings continuously. When a new review posts — at any hour — the agent reads it, classifies it by sentiment and topic (food quality, service, wait time, cleanliness), and generates a draft response in Kev's Kitchen's voice.</p>
+    <p class="cs-prose" style="margin-top:1rem;">The model was given 60 example reviews and Kevin's own written responses to train the tone: warm, direct, personal, never corporate. For positive reviews, it thanks the customer by name and references something specific from their review. For negative reviews, it acknowledges the experience, apologizes without being defensive, and offers a resolution path.</p>
+    <p class="cs-prose" style="margin-top:1rem;"><strong>Critical decision: the agent doesn't auto-post.</strong> Every response draft is sent to Kevin's Slack with a one-click approve button. Kevin reviews and approves in 10–20 seconds. If something needs a personal touch — a particularly difficult complaint, a regular customer he recognises — he rewrites it. Otherwise, he taps approve and it posts. The whole process takes him under 3 minutes a day across all locations.</p>
+
+    <div class="email-box" style="margin-top:2rem;">
+      <div class="email-header">
+        <div class="email-field"><span>Source</span> Google — Kev's Kitchen Brixton (3 stars)</div>
+        <div class="email-field"><span>Review</span> "Food was decent but waited 25 mins for a table even with a reservation. Staff were friendly though."</div>
+      </div>
+      <div class="email-body">
+        Hi Sarah — thank you for coming in and for the kind words about the team. A 25-minute wait with a reservation is absolutely not what we want for you, and I'm sorry that was your experience that evening. We've been working on our reservation timing at Brixton specifically, and I'd love to make it right — next visit, ask for Kevin or mention this review at the host stand and we'll make sure you're seated straight away. Hope to see you again soon. — Kevin
+      </div>
+    </div>
+  </div>
+
+  <!-- AGENT 2 -->
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 02 — Catering Inquiry Qualifier</div>
+    <h2 class="cs-h2">No more lost leads. Every inquiry tracked and responded to.</h2>
+    <p class="cs-prose">The catering agent watches three inboxes simultaneously: the website contact form, the catering@kevskitchen.com email address, and the Instagram business DM inbox. The moment an inquiry comes in from any of them, it's captured into a unified Airtable log and the qualification flow begins.</p>
+    <p class="cs-prose" style="margin-top:1rem;">The agent reads the inquiry and extracts what it can: event type, estimated guest count, date, location preference, budget signals. Based on that, it routes the inquiry to one of three tracks:</p>
+
+    <div class="pipeline">
+<span class="acid">CATERING INQUIRY ROUTER</span>
+<span class="white">────────────────────────────────────────────</span>
+
+Inquiry received (website / email / Instagram DM)
+                     │
+                     ▼
+         <span class="acid">AI reads + classifies inquiry</span>
+                     │
+          ┌──────────┴──────────┐
+          ▼                     ▼
+   <span class="white">High-intent</span>             <span class="white">Low-intent / vague</span>
+   (date + count + budget    (no clear details,
+    mentioned)                just "enquiring")
+          │                     │
+          ▼                     ▼
+   Sends pricing guide   Sends reply with
+   + books consult call  3 clarifying Qs
+   directly              + pricing guide
+          │
+          ▼
+   Airtable log updated
+   Kevin alerted in Slack
+   if high-value (&gt;80 guests)
+    </div>
+
+    <p class="cs-prose" style="margin-top:1.5rem;">The agent handles the full back-and-forth until a consultation call is booked or the lead disqualifies itself. Kevin only steps in when a call is on his calendar. <strong>The average time from inquiry to first response dropped from 19 hours to under 12 minutes.</strong></p>
+  </div>
+
+  <!-- AGENT 3 -->
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Agent 03 — Weekly Performance Report</div>
+    <h2 class="cs-h2">Monday reports, automated. Completely.</h2>
+    <p class="cs-prose">Every Monday at 6:45am, before Kevin is out of bed, the report agent pulls the previous week's data from the Toast POS API across all four locations — covers, average spend, top-selling items, table turn time, voids, staff performance flags — and compiles a single structured report delivered to his email and Slack.</p>
+    <p class="cs-prose" style="margin-top:1rem;">The report format was designed with Kevin over two sessions: what he actually needed to see vs. what he was previously pulling manually. We cut about 60% of the data he was tracking but never acting on, and added two sections he'd wanted but never had time to build — a week-on-week revenue comparison per location, and a "flag" section highlighting anything outside normal variance (unusually high void rate at one location, a dip in average spend, a service that outperformed its usual pattern).</p>
+
+    <div class="cs-quote">
+      <p>"I used to dread Monday mornings. Now I read the report on the train in. It actually tells me what to think about for the week instead of me piecing it together."</p>
+      <cite>Kevin Osei, Founder — Kev's Kitchen</cite>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// Results — 8 weeks</div>
+    <h2 class="cs-h2">What changed in two months.</h2>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-num">100%</div>
+        <div class="result-label">Review response rate across all 4 locations (was ~22%)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">14</div>
+        <div class="result-label">New catering bookings confirmed in 8 weeks</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">8hrs</div>
+        <div class="result-label">Weekly time saved for Kevin across all 3 tasks</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">12min</div>
+        <div class="result-label">Average catering inquiry first response (was 19 hours)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">4.3★</div>
+        <div class="result-label">Average Google rating at week 8 (was 4.0 at start)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">~$95</div>
+        <div class="result-label">Monthly tool cost for all 3 agents running</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISTAKES -->
+  <div class="cs-section reveal">
+    <div class="cs-section-label">// What we got wrong</div>
+    <h2 class="cs-h2">The mistakes worth sharing.</h2>
+
+    <div class="mistake-block">
+      <div class="mistake-title">The review agent tried to be too clever with negative reviews.</div>
+      <div class="mistake-body">The first version of the negative review response included a specific offer — "reply to this with your order receipt and we'll send you a voucher." Kevin's inbox immediately got flooded with people demanding vouchers for reviews that were 2 years old. We removed the offer from the auto-response and replaced it with a softer redirect to contact directly. Lesson: don't make automated offers you can't control the conditions around.</div>
+    </div>
+
+    <div class="mistake-block" style="margin-top:1rem;">
+      <div class="mistake-title">Instagram DM qualification was too aggressive on follow-up timing.</div>
+      <div class="mistake-body">The initial version sent a follow-up message 4 hours after an unanswered inquiry. Several people replied saying it felt pushy — they'd only sent the first DM that morning. We pushed the follow-up window to 24 hours and softened the language from "just checking if you got our message" to a simple "Happy to answer any questions when you're ready." Reply rate on follow-ups improved by 40% with the friendlier framing.</div>
+    </div>
+  </div>
+
+</div><!-- end cs-body -->
+
+<div class="cs-cta">
+  <h3>Your business has the same<br><span>problems somewhere.</span></h3>
+  <p>Tell us what's eating your time and we'll scope the agent for free.</p>
+  <a href="../landing.html#contact" class="btn-primary">Book a free scope call →</a>
+</div>
+
+<footer>
+  <a href="../landing.html" class="logo">agent<span>ly</span></a>
+  <p><a href="index.html" style="color:var(--muted);text-decoration:none;">← Back to all case studies</a></p>
+  <p>hello@agently.ai</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+
